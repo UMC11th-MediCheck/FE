@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+@layer base {
+  /* 다크 모드는 이번 범위에서 제외(MoSCoW Won't)라 라이트로 고정한다. */
+  :root {
+    color-scheme: light;
+  }
+
+  /* 4060 사용자를 위해 기본 글자를 18px로 둔다. rem 단위라 브라우저 글자 크기 설정도 따른다. */
+  body {
+    @apply bg-gray-100 text-lg text-gray-900;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
